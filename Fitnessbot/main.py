@@ -1,4 +1,4 @@
-from Fitnessbot.intro import print_banner
+from intro import print_banner
 from registrator import registrate
 from data import load_users
 from login import log_in
@@ -12,6 +12,8 @@ def welcome():
         log_in()
     if choice == "2":
         registrate()
+
+
 welcome()
 
 
