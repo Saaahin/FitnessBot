@@ -1,9 +1,69 @@
 from data import *
 from intro import print_banner
+def change_data(target_name):
+    data = load_users() or []
+    target_name = target_name.strip().lower()
+    for user in data:
+        if user.get("name").strip().lower() == target_name:
+           print("\033[33m1. Change name\n2. Change Password\n3. Change Age\n4. Change Height\n5. Change Weight\n6. Change Gender\033[0m")
+        else:
+            continue
+
+        choice = input("choice: ").strip()
+        if choice == "1":
+            new_name = input("New username: ").strip().capitalize()
+            if new_name:
+                user["name"] = new_name
+            else:
+                print("\033[31mName cannot be empty.\033[0m")
+                return
+        elif choice == "2":
+            new_password = input("New password: ").strip()
+            if new_password:
+                user["password"] = new_password
+            else:
+                print("\033[31mPassword cannot be empty.\033[0m")
+                return
+        elif choice == "3":
+           try:
+               new_age = int(input("New age: ").strip())
+               user["age"] = new_age
+           except ValueError:
+              print("\033[31mAge must be a number.\033[0m")
+              return
+        elif choice == "4":
+            try:
+                new_height = float(input("New height: ").strip())
+                user["height"] = new_height
+            except ValueError:
+                print("\033[31mHeight must be a number.\033[0m")
+                return
+        elif choice == "5":
+            try:
+                new_weight = float(input("New weight: ").strip())
+                user["weight"] = new_weight
+            except ValueError:
+                print("\033[31mWeight must be a number.\033[0m")
+                return
+        elif choice == "6":
+            new_gender = input("New gender: ").strip().capitalize()
+            if new_gender:
+                user["gender"] = new_gender
+            else:
+                print("\033[31mGender cannot be empty.\033[0m")
+                return
+        else:
+            print("\033[31mInvalid choice.\033[0m")
+            return
+        save_users(data)
+        print("\033[32mChanged successfully!\033[0m")
+        return
+    print(f"\033[31mUser '{target_name}' not found.\033[0m")
+
 def show_users():
     data = load_users()
     for user in data:
-        print(f"User: {user}")
+        print(f"========USER==========\nName: {user["name"]}")
 def delete_user(name):
     data = load_users()
     updated = []
@@ -23,8 +83,12 @@ def panel():
             user =  input("User: ")
             delete_user(user)
         elif choice == "3":
+            user = input("User: ")
+            change_data(user)
+        elif choice == "4":
+            pass
+        elif choice == "5":
             pass
         else:
             print("Choice unknown.")
-panel()
 

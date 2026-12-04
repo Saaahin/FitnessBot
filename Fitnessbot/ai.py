@@ -7,7 +7,7 @@ client = genai.Client(
     api_key=os.getenv("GEMINI_API_KEY")
 )
 def program(weight,height,age,gender,aim):
-    prompt = f"Порекомендуй программу пользователю который весит {weight} килограмм ему {age} лет и рост {height} сантиметров, а пол {gender}, цель: {aim} "
+    prompt = f" Recomend aprogramm to user, whose weight is  {weight} kilograms, he is {age} years old, his height is  {height} centimeters, and his gender is  {gender}, aim: {aim} "
     try:
         response = client.models.generate_content(
             model="gemini-3.6-flash",
@@ -19,21 +19,21 @@ def program(weight,height,age,gender,aim):
         print("Error:", e)
 def advance(weight,height,age,gender, aim):
     try:
-        prompt = f"Дай совет пользователю который весит {weight} килограмм,ему {age} лет и рост {height} сантиметров, а пол {gender}. цель : {aim}"
+        prompt = f"give a perfect daily routine to the user, whose weight is {weight} kilograms, the height of the user is {height}, he is {age} years old, the gender is {gender} and aim: {aim} "
         response = client.models.generate_content(model = "gemini-3.6-flash", contents = prompt)
         print(response.text)
         print (response.text)
     except Exception as e:
         print("Error: ", e)
 def diet(weight,height,age,gender,aim):
-    prompt = f"Дай подходящию диету пользователю который весит {weight} килограмм,ему {age} лет и рост {height} сантиметров, а пол {gender}. цель: {aim}"
+    prompt = f"give a perfect diet to the user, whose weight is {weight} kilograms, height: {height}, age: {age}, gender: {gender}, aim: {aim} "
     try:
         response = client.models.generate_content(model = "gemini-3.5-flash", contents = prompt)
         print (response.text)
     except Exception as e:
         print ("Error: ", e)
 def calculate(food,aim):
-    prompt = f"Проанализируй еду {food} скажи его КБЖУ и скажи полезно ли она для {aim} пользователя"
+    prompt = f"analyze the food {food}, calculate its calories and macrons. and tell the user if it is good for the user's aim {aim}"
     try:
         response = client.models.generate_content(model="gemini-3.5-flash", contents=prompt)
         print(response.text)

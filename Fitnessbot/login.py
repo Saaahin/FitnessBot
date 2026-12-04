@@ -6,7 +6,7 @@ def log_in():
     print_banner("log in")
     users = load_users()
 
-    name = input("Enter your name: ").strip()
+    name = input("Enter your name: ").strip().capitalize()
     password = input("Enter your password: ").strip()
 
     for user in users:
