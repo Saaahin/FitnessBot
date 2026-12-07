@@ -7,5 +7,14 @@
         "age": 16,
         "gender": "Male",
         "aim": "Lose Weight"
+    },
+    {
+        "name": "Sahin",
+        "weight": 87.0,
+        "height": 178.0,
+        "password": "cabba_se98",
+        "age": 15,
+        "gender": "Male",
+        "aim": "Lose Weight"
     }
 ]

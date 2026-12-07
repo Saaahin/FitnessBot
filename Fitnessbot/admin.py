@@ -1,7 +1,19 @@
 from data import *
 from intro import print_banner
+def search():
+    data = load_users()
+    target = input("Enter the name of the username: ").strip().capitalize()
+    for user in data:
+        if user.get("name") == target:
+            print("\033[32mUSER FOUNDED!\033[38m")
+            print(
+                f"========USER==========\nName: {user["name"]}\nPassword: {user["password"]}\nData: {user["weight"]}kg, {user["height"]}cm, {user["gender"]}")
+            return
+        else:
+            continue
+    print("\033[31mUser not found.\033[38m")
 def change_data(target_name):
-    data = load_users() or []
+    data = load_users()
     target_name = target_name.strip().lower()
     for user in data:
         if user.get("name").strip().lower() == target_name:
@@ -75,7 +87,7 @@ def delete_user(name):
 def panel():
     print_banner("admin panel ")
     while True:
-        print(" 1. \033[33mShow all users \n \033[38m2. \033[33mDelete user \n \033[38m3. \033[33mChange user's data \033[38m ")
+        print(" 1. \033[33mShow all users \n \033[38m2. \033[33mDelete user \n \033[38m3. \033[33mChange user's data \033[38m \n 4. \033[33mSearch user \n\033[38m ")
         choice = input("Choice: ")
         if choice == "1":
             show_users()
@@ -86,7 +98,7 @@ def panel():
             user = input("User: ")
             change_data(user)
         elif choice == "4":
-            pass
+            search()
         elif choice == "5":
             pass
         else:
