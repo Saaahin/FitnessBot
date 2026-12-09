@@ -99,8 +99,6 @@ def panel():
             change_data(user)
         elif choice == "4":
             search()
-        elif choice == "5":
-            pass
         else:
             print("Choice unknown.")
 
